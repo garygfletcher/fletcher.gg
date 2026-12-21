@@ -280,22 +280,16 @@ article .eyebrow {
   background: #a97930;
   box-shadow: 0 0 0 4px var(--paper);
 }
-.year-list :is(img, .file-type) {
+.year-list img {
   width: 100%;
   height: auto;
   object-fit: cover;
   aspect-ratio: 3 / 2;
   border-radius: 3px;
 }
-.year-list .file-type {
-  display: grid;
-  place-items: center;
-  background: #e8ede7;
-  color: var(--green);
-  border: 1px solid #d0dbd2;
-  font: 600 14px/1.2 ui-monospace, monospace;
-  letter-spacing: .09em;
-}
+/* Keep the fine red cutting lines legible when the sheet is scaled down. */
+.fine-lines { filter: invert(1) brightness(2) invert(1); }
+.year-list .fine-lines { filter: invert(1) brightness(8) invert(1); }
 .year-list strong {
   display: block;
   font: 22px/1.2 Georgia, serif;
@@ -332,8 +326,7 @@ article .eyebrow {
   flex: 1.333;
 }
 .story-photo.portrait { flex: .75; }
-.tower-pair .story-photo:first-child { flex: .795; }
-.tower-pair .story-photo:last-child { flex: .667; }
+.story-photo.early-frontage { max-width: 480px; margin-inline: auto; }
 .story-photo.square { flex: 1; }
 .story-photo.phone { flex: .563; }
 .story-photo.wide { flex: 1.778; }
@@ -459,7 +452,7 @@ img.mfp-img { padding-bottom: 8px; max-height: calc(100dvh - 86px) !important; }
   .year-list time { font-size: 18px; }
   .year-list li:not(:last-child) a::before { left: 47px; top: 24px; }
   .year-list time::after { left: 43px; top: 20px; }
-  .year-list :is(img, .file-type) { grid-column: 3; grid-row: 1; }
+  .year-list img { grid-column: 3; grid-row: 1; }
   .year-list strong { font-size: 19px; }
   .year-list a::after { display: none; }
   .photos:has(> .landscape:first-child:nth-last-child(2) + .landscape) {
@@ -468,7 +461,8 @@ img.mfp-img { padding-bottom: 8px; max-height: calc(100dvh - 86px) !important; }
   }
 }
 @media (max-width: 380px) {
-  .year-list a { grid-template-columns: 49px 1fr; gap: 15px; }
-  .year-list :is(img, .file-type) { display: none; }
+  .year-list a { grid-template-columns: 48px 1fr; gap: 9px 16px; }
+  .year-list img { grid-column: 2; grid-row: 1; width: 108px; }
+  .year-list a > span { grid-column: 2; grid-row: 2; }
   .byline { gap: 12px; font-size: 13px; }
 }
