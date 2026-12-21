@@ -290,6 +290,7 @@ article .eyebrow {
 /* Keep the fine red cutting lines legible when the sheet is scaled down. */
 .fine-lines { filter: invert(1) brightness(2) invert(1); }
 .year-list .fine-lines { filter: invert(1) brightness(8) invert(1); }
+.year-list .parts-diagram { object-fit: contain; }
 .year-list strong {
   display: block;
   font: 22px/1.2 Georgia, serif;
@@ -297,7 +298,6 @@ article .eyebrow {
   margin-bottom: 4px;
 }
 .revision { display: block; }
-.revision + .revision { margin-top: 3px; }
 .revision b { font-weight: 600; color: var(--green); }
 .year-list a::after {
   content: "↓";
@@ -311,6 +311,7 @@ article .eyebrow {
 }
 .year-list a:is(:hover,:focus-visible) time::after { background: var(--ink); }
 .story-body figure { margin: 34px 0; }
+#lego-st-pancras { max-width: 678px; }
 .story-body section > :last-child { margin-bottom: 0; }
 .photos, .stack {
   display: flex;
@@ -342,17 +343,10 @@ article .eyebrow {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(3px, .75vw, 10px);
 }
-.tower-view {
-  text-align: center;
-  color: var(--green);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(12px, 1.4vw, 16px);
-}
 .tower-view img {
   aspect-ratio: 2 / 3;
   object-fit: cover;
   height: auto;
-  margin-bottom: 6px;
 }
 .story-body figcaption {
   margin: 12px 0 0;
