@@ -291,6 +291,7 @@ article .eyebrow {
 .fine-lines { filter: invert(1) brightness(2) invert(1); }
 .year-list .fine-lines { filter: invert(1) brightness(8) invert(1); }
 .year-list .parts-diagram { object-fit: contain; }
+.year-list .tower-gable { object-position: top; }
 .year-list strong {
   display: block;
   font: 22px/1.2 Georgia, serif;
@@ -320,6 +321,11 @@ article .eyebrow {
 }
 .stack { flex-direction: column; }
 .stack .story-photo { width: 100%; }
+.tower-print { display: grid; }
+@media (min-width: 621px) {
+  .tower-print { grid-template-columns: 8fr 7fr; }
+  .tower-print .portrait { grid-row: span 2; }
+}
 .story-photo {
   display: block;
   cursor: zoom-in;
