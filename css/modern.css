@@ -124,30 +124,27 @@ figure {
   gap:30px;
   align-items:center;
 }
-.site-menu a {
+.site-menu a, .projects-toggle {
   font-size:13px;
   font-weight:550;
 }
-.site-menu a[aria-current] {
+.site-menu a[aria-current], .nav-projects:has([aria-current="page"]) .projects-toggle {
   color:var(--accent);
 }
 .nav-projects {
   position:relative;
-  display:grid;
-  grid-template-columns:1fr auto;
-  align-items:center;
 }
 .projects-toggle {
-  display:grid;
-  place-items:center;
-  width:28px;
-  height:36px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
   background:none;
   border:0;
   color:inherit;
   cursor:pointer;
 }
-.projects-toggle::before {
+.projects-toggle::after {
   content:"";
   width:7px;
   height:7px;
@@ -155,10 +152,10 @@ figure {
   border-width:0 1.5px 1.5px 0;
   transform:translateY(-2px) rotate(45deg);
 }
-.projects-toggle[aria-expanded="true"]::before {
+.projects-toggle[aria-expanded="true"]::after {
   transform:translateY(2px) rotate(225deg);
 }
-.projects-toggle:hover, .nav-projects:focus-within .projects-toggle {
+.projects-toggle:hover, .projects-toggle[aria-expanded="true"] {
   color:var(--accent);
 }
 #project-links {
@@ -1388,7 +1385,7 @@ main .btn:hover {
 #portfolio { background: #f0ede6; }
 @media (max-width: 1100px) {
   .site-menu { gap: 17px; }
-  .site-menu a { font-size: 12px; }
+  .site-menu a, .projects-toggle { font-size: 12px; }
   .hero-banner { min-height: 670px; padding: 85px 0 75px; }
   .hero-banner .hero-copy { max-width: 570px; }
   #resume .single-education-timeline { padding: 24px; width: calc(50% - 28px); margin-top: -50px; }
@@ -1406,12 +1403,11 @@ main .btn:hover {
 }
 @media (max-width: 800px) {
   .site-menu { gap: 0; max-height: calc(100dvh - 75px); overflow-y: auto; }
-  .site-menu a { font-size: 15px; }
-  .projects-toggle { width: 44px; height: 44px; }
+  .site-menu a, .projects-toggle { font-size: 15px; }
+  .projects-toggle { width: 100%; justify-content: space-between; padding: 12px 18px 12px 0; }
   #project-links {
     position: static;
     width: auto;
-    grid-column: 1 / -1;
     border: 0;
     border-left: 2px solid var(--line);
     border-radius: 0;

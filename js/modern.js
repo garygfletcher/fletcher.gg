@@ -21,21 +21,24 @@
     var projectsToggle = projects.querySelector('.projects-toggle');
     var projectLinks = document.getElementById('project-links');
     var desktop = window.matchMedia('(min-width: 801px)');
-    function showProjects(open) {
+    var openedByHover = false;
+    function showProjects(open, hover) {
+        openedByHover = Boolean(hover);
         projectsToggle.setAttribute('aria-expanded', String(open));
         projectLinks.hidden = !open;
     }
     projectsToggle.addEventListener('click', function () {
-        showProjects(projectLinks.hidden);
+        // A click after hovering keeps the dropdown open until the next click.
+        showProjects(openedByHover || projectLinks.hidden);
     });
-    projects.querySelector('a').addEventListener('pointerenter', function (event) {
-        if (desktop.matches && event.pointerType === 'mouse') showProjects(true);
+    projects.addEventListener('pointerenter', function (event) {
+        if (desktop.matches && event.pointerType === 'mouse' && projectLinks.hidden) showProjects(true, true);
     });
     projects.addEventListener('pointerleave', function (event) {
         if (desktop.matches && event.pointerType === 'mouse' && !projects.contains(document.activeElement)) showProjects(false);
     });
-    projects.addEventListener('focusout', function (event) {
-        if (!projects.contains(event.relatedTarget)) showProjects(false);
+    document.addEventListener('focusin', function (event) {
+        if (!projectLinks.hidden && !projects.contains(event.target)) showProjects(false);
     });
     function closeMenu() {
         showProjects(false);
