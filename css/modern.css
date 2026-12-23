@@ -131,6 +131,56 @@ figure {
 .site-menu a[aria-current] {
   color:var(--accent);
 }
+.nav-projects {
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+}
+.projects-toggle {
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:36px;
+  background:none;
+  border:0;
+  color:inherit;
+  cursor:pointer;
+}
+.projects-toggle::before {
+  content:"";
+  width:7px;
+  height:7px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.projects-toggle[aria-expanded="true"]::before {
+  transform:translateY(2px) rotate(225deg);
+}
+.projects-toggle:hover, .nav-projects:focus-within .projects-toggle {
+  color:var(--accent);
+}
+#project-links {
+  position:absolute;
+  top:100%;
+  left:-16px;
+  width:max-content;
+  padding:4px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:6px;
+  box-shadow:0 8px 20px #10294414;
+}
+#project-links a {
+  display:block;
+  padding:10px 12px;
+  border-radius:3px;
+  outline-offset:0;
+}
+#project-links a:is(:hover,:focus-visible) {
+  background:#99702812;
+}
 .nav-contact {
   margin-left:10px;
   border-bottom:1px solid var(--ink);
@@ -1349,7 +1399,25 @@ main .btn:hover {
   .service-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .service-photo-link img { height: 280px; }
 }
+@media (min-width: 801px) and (max-width: 920px) {
+  .navigation { padding-inline: 20px; }
+  .site-menu { gap: 12px; white-space: nowrap; }
+  .nav-contact { margin-left: 0; }
+}
 @media (max-width: 800px) {
+  .site-menu { gap: 0; max-height: calc(100dvh - 75px); overflow-y: auto; }
+  .site-menu a { font-size: 15px; }
+  .projects-toggle { width: 44px; height: 44px; }
+  #project-links {
+    position: static;
+    width: auto;
+    grid-column: 1 / -1;
+    border: 0;
+    border-left: 2px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 0 0 4px;
+  }
   .hero-banner { min-height: 690px; padding: 80px 0 90px; }
   .hero-banner .hero-copy { max-width: 540px; }
   .hero-banner .hero-photo > img { object-position: 60% center; }

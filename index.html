@@ -65,7 +65,7 @@
 
       <link rel="icon" href="favicon.ico">
 
-      <link rel="stylesheet" href="css/modern.css?v=11">
+      <link rel="stylesheet" href="css/modern.css?v=12">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-205RH1PK9E"></script>
@@ -86,7 +86,16 @@
     <a class="wordmark" href="#about">gary fletcher<span>.</span> <span class="wordmark-credentials"><abbr class="credential-abbr" tabindex="0" title="Fellow of the Royal Society of Arts">FRSA</abbr>, <abbr class="credential-abbr" tabindex="0" title="Fellow of the British Computer Society">FBCS</abbr></span></a>
     <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
     <div class="site-menu" id="site-menu">
-      <a href="#skills">About</a><a href="#resume">Experience</a><a href="#portfolio">Projects</a><a href="#beyond">Beyond the desk</a><a href="#volunteering">Service</a>
+      <a href="#skills">About</a><a href="#resume">Experience</a>
+      <div class="nav-projects">
+        <a href="#portfolio">Projects</a>
+        <button type="button" class="projects-toggle" aria-label="Projects submenu" aria-controls="project-links" aria-expanded="false"></button>
+        <div id="project-links" hidden>
+          <a href="st-pancras.html">St Pancras</a>
+          <a href="#projects">Other things I’ve worked on</a>
+        </div>
+      </div>
+      <a href="#beyond">Beyond the desk</a><a href="#volunteering">Service</a>
       <button class="nav-contact email-reveal" type="button">Contact <span aria-hidden="true">↗</span></button>
     </div>
   </nav>
@@ -685,7 +694,7 @@
       <script src="js/plugins/plugins.js"></script>
 
       <script src="js/active.js?v=2"></script>
-<script src="js/modern.js?v=contact-20261030"></script>
+<script src="js/modern.js?v=projects-20261223"></script>
 
    </body>
 </html>

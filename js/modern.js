@@ -17,28 +17,54 @@
     });
     var toggle = document.querySelector('.menu-toggle');
     var menu = document.getElementById('site-menu');
+    var projects = menu.querySelector('.nav-projects');
+    var projectsToggle = projects.querySelector('.projects-toggle');
+    var projectLinks = document.getElementById('project-links');
+    var desktop = window.matchMedia('(min-width: 801px)');
+    function showProjects(open) {
+        projectsToggle.setAttribute('aria-expanded', String(open));
+        projectLinks.hidden = !open;
+    }
+    projectsToggle.addEventListener('click', function () {
+        showProjects(projectLinks.hidden);
+    });
+    projects.querySelector('a').addEventListener('pointerenter', function (event) {
+        if (desktop.matches && event.pointerType === 'mouse') showProjects(true);
+    });
+    projects.addEventListener('pointerleave', function (event) {
+        if (desktop.matches && event.pointerType === 'mouse' && !projects.contains(document.activeElement)) showProjects(false);
+    });
+    projects.addEventListener('focusout', function (event) {
+        if (!projects.contains(event.relatedTarget)) showProjects(false);
+    });
     function closeMenu() {
+        showProjects(false);
         toggle.setAttribute('aria-expanded', 'false');
         menu.classList.remove('is-open');
     }
     toggle.addEventListener('click', function () {
-        var open = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(open));
-        menu.classList.toggle('is-open', open);
+        if (toggle.getAttribute('aria-expanded') === 'true') return closeMenu();
+        toggle.setAttribute('aria-expanded', 'true');
+        menu.classList.add('is-open');
     });
     menu.addEventListener('click', function (event) {
         if (event.target.closest('a')) closeMenu();
     });
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        if (event.key !== 'Escape') return;
+        if (!projectLinks.hidden) {
+            showProjects(false);
+            if (projects.contains(document.activeElement)) projectsToggle.focus();
+        } else if (toggle.getAttribute('aria-expanded') === 'true') {
             closeMenu();
             toggle.focus();
         }
     });
     document.addEventListener('click', function (event) {
+        if (!projects.contains(event.target)) showProjects(false);
         if (!event.target.closest('.navigation')) closeMenu();
     });
-    window.matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
+    desktop.addEventListener('change', closeMenu);
     document.getElementById('copyright-year').textContent = new Date().getFullYear();
     // Expand postnominals for mouse, keyboard and touch users.
     var credentialTip = document.createElement('div');

@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="My 2013 CAD model of the Midland Grand Hotel at St Pancras">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="css/modern.css?v=11">
+  <link rel="stylesheet" href="css/modern.css?v=12">
   <link rel="stylesheet" href="css/st-pancras.css?v=20261223-2">
 </head>
 <body id="top">
@@ -27,7 +27,16 @@
     <a class="wordmark" href="index.html#about">gary fletcher<span>.</span> <span class="wordmark-credentials"><abbr class="credential-abbr" tabindex="0" title="Fellow of the Royal Society of Arts">FRSA</abbr>, <abbr class="credential-abbr" tabindex="0" title="Fellow of the British Computer Society">FBCS</abbr></span></a>
     <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
     <div class="site-menu" id="site-menu">
-      <a href="index.html#skills">About</a><a href="index.html#resume">Experience</a><a href="index.html#portfolio" aria-current="true">Projects</a><a href="index.html#beyond">Beyond the desk</a><a href="index.html#volunteering">Service</a>
+      <a href="index.html#skills">About</a><a href="index.html#resume">Experience</a>
+      <div class="nav-projects">
+        <a href="index.html#portfolio" aria-current="true">Projects</a>
+        <button type="button" class="projects-toggle" aria-label="Projects submenu" aria-controls="project-links" aria-expanded="false"></button>
+        <div id="project-links" hidden>
+          <a href="st-pancras.html" aria-current="page">St Pancras</a>
+          <a href="index.html#projects">Other things I’ve worked on</a>
+        </div>
+      </div>
+      <a href="index.html#beyond">Beyond the desk</a><a href="index.html#volunteering">Service</a>
       <button class="nav-contact email-reveal" type="button">Contact <span aria-hidden="true">↗</span></button>
     </div>
   </nav>
@@ -1989,7 +1998,7 @@
 </footer>
 <script src="js/jquery/jquery-2.2.4.min.js"></script>
 <script src="js/plugins/plugins.js"></script>
-<script src="js/modern.js?v=contact-20261030"></script>
+<script src="js/modern.js?v=projects-20261223"></script>
 <script src="js/st-pancras.js?v=20261221-2"></script>
 </body>
 </html>
