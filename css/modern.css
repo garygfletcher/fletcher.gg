@@ -1336,6 +1336,19 @@ main .btn:hover {
 .appointment-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: 0 0 48px; border: 1px solid #c4a770; border-radius: 8px; background: #163d5a; color: #fffefa; font: 600 11px/1 system-ui, sans-serif; letter-spacing: .02em; }
 #volunteering .appointments-grid .appointment-logo,
 #volunteering .appointments-grid .heritage-friend img { box-sizing: border-box; width: 48px; height: 48px; flex: 0 0 48px; object-fit: contain; object-position: center; margin: 0; padding: 4px; background: transparent; border: 0; border-radius: 0; mix-blend-mode: multiply; box-shadow: none; }
+#motoring-clubs { grid-column: 1 / -1; }
+.club-memberships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 30px; }
+#volunteering .club-memberships .heritage-friend { align-items: center; margin: 0; text-wrap: balance; }
+#motoring-clubs a { color: var(--green); font-weight: 500; }
+#motoring-clubs a:hover { color: var(--accent); }
+@media (min-width: 801px) {
+  #motoring-clubs { display: grid; grid-template-columns: inherit; column-gap: inherit; }
+  .club-memberships { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .club-memberships { column-gap: 16px; }
+  #volunteering .club-memberships .heritage-friend { flex-direction: column; gap: 6px; text-align: center; }
+}
 .qualifications { border-top: 1px solid #c4a770; border-bottom: 1px solid #c4a770; margin-top: 40px; }
 .qualifications summary { cursor: pointer; font: 400 24px/1.4 Georgia,serif; color: var(--ink); padding: 24px 0; }
 .qualifications dl { margin-bottom: 24px; }
