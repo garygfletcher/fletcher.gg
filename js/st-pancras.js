@@ -2,6 +2,10 @@
     'use strict';
 
     const list = document.getElementById('chapter-list');
+    // A short article has no contents list or timeline
+    if (list) contents();
+
+    function contents() {
     const heading = document.querySelector('.chapters h2');
     const label = heading.textContent;
     const toggle = document.createElement('button');
@@ -64,6 +68,7 @@
     window.addEventListener('scroll', updateChapter, { passive: true });
     window.addEventListener('resize', updateChapter);
     updateChapter();
+    }
 
     if (window.jQuery && window.jQuery.fn.magnificPopup) {
         window.jQuery('.story-photo').magnificPopup({
